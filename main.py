@@ -5,6 +5,10 @@ from json import dumps
 
 db_connect = create_engine('sqlite:///exemplo.db')
 app = Flask(__name__)
+
+# Api é a classe principal do Flask-RESTful que permite criar uma REST API
+# Ela envolve a aplicação Flask e fornece métodos para adicionar recursos (endpoints)
+# O objeto api criado aqui será usado para registrar as classes Resource como endpoints da API
 api = Api(app)
 
 
@@ -52,7 +56,16 @@ class UserById(Resource):
         result = [dict(zip(tuple(query.keys()), i)) for i in query.cursor]
         return jsonify(result)
 
+# api.add_resource() é o método que registra uma classe Resource como um endpoint da API
+# Parâmetros:
+#   1. A classe Resource (como Users ou UserById) que define os métodos HTTP (get, post, put, delete)
+#   2. A rota/URL onde o recurso estará disponível (ex: '/users')
+#   3. (Opcional) Parâmetros de rota podem ser especificados com <nome> (ex: '/users/<id>')
+# 
+# Quando uma requisição HTTP é feita para a rota, o Flask-RESTful automaticamente
+# chama o método correspondente na classe Resource (GET -> get(), POST -> post(), etc.)
 api.add_resource(Users, '/users') 
+# Este recurso usa parâmetro de rota <id> que é passado como argumento para os métodos da classe
 api.add_resource(UserById, '/users/<id>') 
 
 if __name__ == '__main__':
